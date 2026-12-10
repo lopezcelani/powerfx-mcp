@@ -1,4 +1,4 @@
-#!/usr/bin/env pwsh
+﻿#!/usr/bin/env pwsh
 <#
 .SYNOPSIS
     Interactively builds the PowerFxValidator.Mcp release bundle into .\dist.
@@ -37,7 +37,9 @@ function Read-YesNo {
     param([string]$Prompt, [bool]$Default = $true)
     $hint = if ($Default) { "[Y/n]" } else { "[y/N]" }
     while ($true) {
-        $raw = (Read-Host "$Prompt $hint").Trim().ToLowerInvariant()
+        $answer = Read-Host "$Prompt $hint"
+        if ($null -eq $answer) { return $Default }
+        $raw = $answer.Trim().ToLowerInvariant()
         if ($raw -eq "") { return $Default }
         if ($raw -in @("y","yes")) { return $true }
         if ($raw -in @("n","no")) { return $false }
