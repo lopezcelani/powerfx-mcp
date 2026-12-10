@@ -1,0 +1,16 @@
+sequenceDiagram
+    participant C as MCP client
+    participant S as PowerFxValidator.Mcp server
+    participant V as ValidationService
+    participant P as SchemaProvider
+    participant B as SchemaBuilder
+    participant E as PowerFx engine
+    C->>S: tools/call powerfx_validate
+    S->>V: Validate(request)
+    V->>P: base schema (cached)
+    V->>B: build + merge schema
+    B-->>V: RecordType / TableType
+    V->>E: CheckResult pipeline
+    E-->>V: diagnostics + returnType
+    V-->>S: ValidationResult
+    S-->>C: CallToolResult (text JSON)

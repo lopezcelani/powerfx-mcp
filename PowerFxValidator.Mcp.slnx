@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/tests/">
+    <Project Path="tests/PowerFxValidator.Mcp.Tests/PowerFxValidator.Mcp.Tests.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/PowerFxValidator.Mcp/PowerFxValidator.Mcp.csproj" />
+  </Folder>
+</Solution>

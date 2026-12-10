@@ -1,0 +1,43 @@
+{
+  "symbols": {
+    "Threshold": "Decimal",
+
+    "CurrentUser": {
+      "type": "Record",
+      "fields": {
+        "Name": "Text",
+        "Country": "Text",
+        "Active": "Boolean"
+      }
+    },
+
+    "Opportunities": {
+      "type": "Table",
+      "fields": {
+        "Id": "Number",
+        "Name": "Text",
+        "Amount": "Decimal",
+        "Status": "Text",
+        "CloseDate": "Date",
+
+        "Customer": {
+          "type": "Record",
+          "fields": {
+            "Name": "Text",
+            "Country": "Text",
+            "Active": "Boolean"
+          }
+        },
+
+        "Items": {
+          "type": "Table",
+          "fields": {
+            "ProductCode": "Text",
+            "Quantity": "Number",
+            "UnitPrice": "Decimal"
+          }
+        }
+      }
+    }
+  }
+}

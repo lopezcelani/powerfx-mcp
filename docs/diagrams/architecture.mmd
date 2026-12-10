@@ -1,0 +1,10 @@
+flowchart LR
+    A["AI assistant (MCP client)"] <-->|"stdio / JSON-RPC"| S["PowerFxValidator.Mcp (.NET 10 console)"]
+    S --> T["PowerFxValidationTool (powerfx_validate)"]
+    T --> V["PowerFxValidationService"]
+    V --> P["PowerFxSchemaProvider (cached project schema)"]
+    V --> B["PowerFxSchemaBuilder (JSON to RecordType/TableType)"]
+    V --> E["Microsoft.PowerFx RecalcEngine"]
+    E --> R["ValidationResult"]
+    R -->|"text JSON"| A
+    S -. "logs" .-> L["stderr"]

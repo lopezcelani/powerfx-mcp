@@ -1,0 +1,7 @@
+flowchart LR
+    Src["Source + tests"] --> Build["dotnet build / test"]
+    Build --> Script["build-release-* script (interactive menu)"]
+    Script --> Publish["dotnet publish (self-contained single-file)"]
+    Publish --> Dist["dist/ bundle"]
+    Dist --> Files["exe + schema + configs + docs + installers"]
+    Files --> Config["assistant config (POWERFX_SCHEMA_PATH)"]

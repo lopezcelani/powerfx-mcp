@@ -1,0 +1,13 @@
+# Codex does not use a project-local MCP file today; MCP servers are configured in
+# ~/.codex/config.toml (global). If you use Codex, add a block like the one below,
+# using the absolute path of this repository. Project-local support may arrive in
+# newer Codex versions; until then, reuse this snippet per project.
+# The server binary is produced by scripts/build-release-windows.ps1
+# (or build-release-linux.sh / build-release-macos.sh) into the dist/ folder.
+
+[mcp_servers.powerfx-validator]
+command = "C:/path/to/powerfx-mcp/dist/powerfx-validator.exe"
+args = []
+
+[mcp_servers.powerfx-validator.env]
+POWERFX_SCHEMA_PATH = "C:/path/to/your-project/powerfx.schema.json"

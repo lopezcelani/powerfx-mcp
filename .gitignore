@@ -1,0 +1,13 @@
+# Build output
+bin/
+obj/
+dist/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Local test artifacts
+TestResults/
+*.user

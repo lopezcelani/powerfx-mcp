@@ -1,0 +1,12 @@
+flowchart TD
+    Start([Request]) --> Base{Project schema loaded?}
+    Base -->|yes| Cached["Cached read-only base schema"]
+    Base -->|no| None["No base symbols"]
+    Cached --> Inline{schemaJson provided?}
+    None --> Inline
+    Inline -->|no| Build["Build types from base only"]
+    Inline -->|yes| Valid{Inline schema valid?}
+    Valid -->|no| SchemaErr["Schema diagnostics (base unchanged for future requests)"]
+    Valid -->|yes| Merge["Replace same-named symbols (case-insensitive) as a whole; add inline-only symbols"]
+    Merge --> Build
+    Build --> Bind["Bind formula with merged types"]
